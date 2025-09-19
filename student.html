@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="mlritAppStudent">
+<head>
+  <meta charset="UTF-8">
+  <title>MLRIT Library - Student</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="assets/js/student.js"></script>
+</head>
+<body ng-controller="StudentCtrl as vm">
+  <header class="header">
+    <img src="assets/images/mlrit-logo.png" alt="MLRIT Logo">
+    <div class="title">MLRIT Library Management System</div>
+    <div class="profile small">Logged in as: <strong id="profile-name">Student</strong></div>
+    <button class="logout" onclick="localStorage.removeItem('mlrit_user'); window.location.href='login.html'">Logout</button>
+  </header>
+
+  <div class="container">
+    <div class="grid">
+      <aside class="sidebar card">
+        <ul>
+          <li><a href="" ng-click="vm.filter={}; vm.showIssued=false;">All Books</a></li>
+          <li><a href="" ng-click="vm.viewIssued()">Issued Books</a></li>
+        </ul>
+      </aside>
+
+      <main class="content card">
+        <h3 id="welcome-heading">Welcome, Student</h3>
+        <p class="small" id="student-info">Roll: - | Branch: -</p>
+
+        <div class="controls" style="margin-top:12px">
+          <input class="input" placeholder="Search by title or author" ng-model="vm.q">
+          <select class="input" ng-model="vm.filter.category">
+            <option value="">All Categories</option><option>Computer Science</option><option>Mathematics</option><option>Physics</option><option>Literature</option>
+          </select>
+        </div>
+
+        <table class="table">
+          <thead><tr><th>ID</th><th>Title</th><th>Author</th><th>Year</th><th>Category</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr ng-repeat="b in vm.books | filter:vm.customFilter">
+              <td>{{b.id}}</td><td>{{b.title}}</td><td>{{b.author}}</td><td>{{b.year}}</td><td>{{b.category}}</td><td>{{b.status}}</td>
+              <td><button class="btn" ng-click="vm.request(b.id)" ng-disabled="b.status!=='available'">Request</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      var u = localStorage.getItem('mlrit_user');
+      if (!u) {
+        window.location.href = 'login.html';
+        return;
+      }
+      try {
+        var user = JSON.parse(u);
+        if (user.role === 'admin') {
+          window.location.href = 'index.html';
+          return;
+        }
+        document.getElementById('profile-name').innerText = user.name || 'Student';
+        document.getElementById('welcome-heading').innerText = 'Welcome, ' + (user.name || 'Student');
+        var info = 'Roll: ' + (user.roll || '-') + ' | Branch: ' + (user.branch || '-');
+        document.getElementById('student-info').innerText = info;
+      } catch(e) {
+        window.location.href = 'login.html';
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MLRIT Library Login</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="login-body">
+  <div class="login-card">
+    <img src="assets/images/mlrit-logo.png" class="logo" alt="MLRIT Logo">
+    <h2>MLRIT Library Login</h2>
+    <form onsubmit="return validateLogin()">
+      <input id="username" placeholder="Username or Roll number" class="input full" required>
+      <input id="password" placeholder="Password" type="password" class="input full" required>
+      <button type="submit">Login</button>
+      <p id="error" class="error"></p>
+      <p class="small">If you don't have an account, please contact the library coordinator.</p>
+    </form>
+  </div>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>
